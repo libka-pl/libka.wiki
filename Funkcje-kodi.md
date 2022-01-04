@@ -8,7 +8,7 @@ Lista metod ([enum](https://github.com/xbmc/xbmc/blob/master/xbmc/SortFileItem.h
 
 Wszystkie metody, których przycisk `buttonId` jest (—) nie są dostępne w pluginach (w `xmbcplugin.addSortMethod()`), patrz [źródło](https://github.com/xbmc/xbmc/blob/master/xbmc/filesystem/PluginDirectory.cpp#L214).
 
-Najbardziej interesujące są te, które w polu maska mają (+), który oznacza, że uwzględniony jest argument `label2Mask`, czyli pole po prawej.
+Najbardziej interesujące są te, które w polu maska mają (+), który oznacza, że uwzględniony jest argument `label2Mask`, czyli pole po prawej. Jeśli jest kod mask (np. `%G`) to maska jest wymuszona a argument `label2Mask` jest ignorowany.
 
 Wszystkie obsługiwane metody od K19 mogą użyć `lableMask` czyli zdefiniować pole główne (te po lewej)
 
