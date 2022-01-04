@@ -2,47 +2,72 @@
 
 # Sortowanie
 
-K19:
-- SORT_METHOD_ALBUM
-- SORT_METHOD_ALBUM_IGNORE_THE
-- SORT_METHOD_ARTIST
-- SORT_METHOD_ARTIST_IGNORE_THE
-- SORT_METHOD_BITRATE
-- SORT_METHOD_CHANNEL
-- SORT_METHOD_COUNTRY
-- SORT_METHOD_DATE
-- SORT_METHOD_DATEADDED
-- SORT_METHOD_DATE_TAKEN
-- SORT_METHOD_DRIVE_TYPE
-- SORT_METHOD_DURATION
-- SORT_METHOD_EPISODE
- -SORT_METHOD_FILE
-- SORT_METHOD_FULLPATH
-- SORT_METHOD_GENRE
-- SORT_METHOD_LABEL
-- SORT_METHOD_LABEL_IGNORE_FOLDERS
-- SORT_METHOD_LABEL_IGNORE_THE
-- SORT_METHOD_LASTPLAYED
-- SORT_METHOD_LISTENERS
-- SORT_METHOD_MPAA_RATING
-- SORT_METHOD_NONE
-- SORT_METHOD_PLAYCOUNT
-- SORT_METHOD_PLAYLIST_ORDER
-- SORT_METHOD_PRODUCTIONCODE
-- SORT_METHOD_PROGRAM_COUNT
-- SORT_METHOD_SIZE
-- SORT_METHOD_SONG_RATING
-- SORT_METHOD_SONG_USER_RATING
-- SORT_METHOD_STUDIO
-- SORT_METHOD_STUDIO_IGNORE_THE
-- SORT_METHOD_TITLE
-- SORT_METHOD_TITLE_IGNORE_THE
-- SORT_METHOD_TRACKNUM
-- SORT_METHOD_UNSORTED
-- SORT_METHOD_VIDEO_RATING
-- SORT_METHOD_VIDEO_RUNTIME
-- SORT_METHOD_VIDEO_SORT_TITLE
-- SORT_METHOD_VIDEO_SORT_TITLE_IGNORE_THE
-- SORT_METHOD_VIDEO_TITLE
-- SORT_METHOD_VIDEO_USER_RATING
-- SORT_METHOD_VIDEO_YEAR
+Lista metod (enum) pobrana jest z `xbmc/SortFileItem.h` i się nie zmienia od K18..K20.
+
+Wszystkie metody, których przycisk `buttonId` jest (—) nie są dostępne w pluginach (w `xmbcplugin.addSortMethod()`).
+
+Najbardziej interesujące są te, które w polu maska mają (+), który oznacza, że uwzględniony jest argument `label2Mask`, czyli pole po prawej.
+
+Wszystkie obsługiwane metody od K19 mogą użyć `lableMask` czyli zdefiniować pole główne (te po lewej)
+
+| Metoda sortowania                           | K18 | K19 | K20 | Folder¹ | Maska | `buttonId` |
+| --------------------------------------------| --- | --- | --- | --- | ---- | ----- |
+| `SORT_METHOD_ALBUM`                         |  +  |  +  |  +  |  +  | `%B` |   558 |
+| `SORT_METHOD_ALBUM_IGNORE_THE`              |  +  |  +  |  +  |  +  | `%B` |   558 |
+| `SORT_METHOD_ARTIST`                        |  +  |  +  |  +  |  +  | `%A` |   557 |
+| `SORT_METHOD_ARTIST_AND_YEAR`               |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_ARTIST_IGNORE_THE`             |  +  |  +  |  +  |  +  | `%A` |   557 |
+| `SORT_METHOD_BITRATE`                       |  +  |  +  |  +  |  +  | `%X` |   623 |
+| `SORT_METHOD_BPM`                           |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_CHANNEL`                       |  +  |  +  |  +  |  +  |  +   | 19029 |
+| `SORT_METHOD_CHANNEL_NUMBER`                |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_CLIENT_CHANNEL_ORDER`          |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_COUNTRY`                       |  +  |  +  |  +  |  +  | `%G` |   574 |
+| `SORT_METHOD_DATE`                          |  +  |  +  |  +  |  +  | `%J` |   552 |
+| `SORT_METHOD_DATEADDED`                     |  +  |  +  |  +  |     | `%a` |   570 |
+| `SORT_METHOD_DATE_TAKEN`                    |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_DRIVE_TYPE`                    |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_DURATION`²                     |  +  |  +  |  +  |  +  | `%D` |   180 |
+| `SORT_METHOD_EPISODE`                       |  +  |  +  |  +  |  +  | `%R` | 20359 |
+| `SORT_METHOD_FILE`                          |  +  |  +  |  +  |  +  |  +   |   561 |
+| `SORT_METHOD_FULLPATH`                      |  +  |  +  |  +  |  +  |  +   |   573 |
+| `SORT_METHOD_GENRE`                         |  +  |  +  |  +  |  +  | `%G` |   515 |
+| `SORT_METHOD_LABEL`                         |  +  |  +  |  +  |  +  |  +   |   551 |
+| `SORT_METHOD_LABEL_IGNORE_FOLDERS`          |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_LABEL_IGNORE_THE`              |  +  |  +  |  +  |  +  |  +   |   551 |
+| `SORT_METHOD_LASTPLAYED`                    |  +  |  +  |  +  |     | `%G` |   568 |
+| `SORT_METHOD_LISTENERS`                     |  +  |  +  |  +  |     | `%W` | 20455 |
+| `SORT_METHOD_MPAA_RATING`                   |  +  |  +  |  +  |  +  | `%O` | 20074 |
+| `SORT_METHOD_NONE`³                         |  +  |  +  |  +  |  +  |  +   |   552 |
+| `SORT_METHOD_ORIG_DATE`                     |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_PLAYCOUNT`                     |  +  |  +  |  +  |  +  | `%V` |   567 |
+| `SORT_METHOD_PLAYLIST_ORDER`⁴               |  +  |  +  |  +  |     | `%D` |   559 |
+| `SORT_METHOD_PRODUCTIONCODE`                |  +  |  +  |  +  |  +  | `%P` | 20368 |
+| `SORT_METHOD_PROGRAM_COUNT`                 |  +  |  +  |  +  |  +  | `%C` |   567 |
+| `SORT_METHOD_SIZE`                          |  +  |  +  |  +  |  +  | `%I` |   553 |
+| `SORT_METHOD_SONG_RATING`⁵                  |  +  |  +  |  +  |  +  | `%R` |   563 |
+| `SORT_METHOD_SONG_USER_RATING`              |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_STUDIO`                        |  +  |  +  |  +  |  +  | `%U` |   572 |
+| `SORT_METHOD_STUDIO_IGNORE_THE`             |  +  |  +  |  +  |  +  | `%U` |   572 |
+| `SORT_METHOD_TITLE`⁶                        |  +  |  +  |  +  |  +  |  +   |   556 |
+| `SORT_METHOD_TITLE_IGNORE_THE`⁶             |  +  |  +  |  +  |  +  |  +   |   556 |
+| `SORT_METHOD_TOTAL_DISCS`                   |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_TRACKNUM`                      |  +  |  +  |  +  |  +  |  +   |   554 |
+| `SORT_METHOD_UNSORTED`³                     |  +  |  +  |  +  |  +  |  +   |   571 |
+| `SORT_METHOD_VIDEO_RATING`⁵                 |  +  |  +  |  +  |  +  | `%R` |   563 |
+| `SORT_METHOD_VIDEO_RUNTIME`²                |  +  |  +  |  +  |  +  | `%D` |   180 |
+| `SORT_METHOD_VIDEO_SORT_TITLE`⁶⁷            |  +  |  +  |  +  |  +  | `%M` |   556 |
+| `SORT_METHOD_VIDEO_SORT_TITLE_IGNORE_THE`⁶⁷ |  +  |  +  |  +  |  +  | `%M` |   556 |
+| `SORT_METHOD_VIDEO_TITLE`⁷                  |  +  |  +  |  +  |  +  | `%M` |   369 |
+| `SORT_METHOD_VIDEO_USER_RATING`             |  +  |  +  |  +  |     |      |     — |
+| `SORT_METHOD_YEAR`                          |  +  |  +⁸ |  +  |  +  | `%Y` |   562 |
+
+¹) Folder `+` oznacza, że maska jest stosowana (nie ważne czy wymuszona) także dla folderów.  
+²) `SORT_METHOD_DURATION` i `SORT_METHOD_VIDEO_RUNTIME` są tożsame.  
+³) `SORT_METHOD_NONE` i `SORT_METHOD_UNSORTED` dają tak samo nieposortowane (`SortByNone`) tyle, że z innym `buttonId`.  
+⁴) `SORT_METHOD_PLAYLIST_ORDER` wymusza `label` (bez folderu) w zależności `CSettings::SETTING_MUSICFILES_TRACKFORMAT`.  
+⁵) `SORT_METHOD_SONG_RATING` i `SORT_METHOD_VIDEO_RATING` są tożsame.  
+⁶) `SORT_METHOD_TITLE*` i `SORT_METHOD_VIDEO_SORT_TITLE*` sortują tak samo (`SortBySortTitle`), maję ten sam `buttonId` (`556`) ale te drugie wymuszają `%M`.  
+⁷) `SORT_METHOD_VIDEO_SORT_TITLE*` i `SORT_METHOD_VIDEO_TITLE` sortują tak samo (`SortBySortTitle`), wymuszają `%M` ale mają inny `buttonId`.  
+⁸) K19 jest `SORT_METHOD_VIDEO_YEAR`
+
