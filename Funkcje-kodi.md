@@ -4,6 +4,8 @@
 
 Lista metod ([enum](https://github.com/xbmc/xbmc/blob/master/xbmc/SortFileItem.h)) pobrana jest z `xbmc/SortFileItem.h` i się nie zmienia od K18 przez K19 do K20.
 
+## Metody sortowania
+
 Wszystkie metody, których przycisk `buttonId` jest (—) nie są dostępne w pluginach (w `xmbcplugin.addSortMethod()`), patrz [źródło](https://github.com/xbmc/xbmc/blob/master/xbmc/filesystem/PluginDirectory.cpp#L214).
 
 Najbardziej interesujące są te, które w polu maska mają (+), który oznacza, że uwzględniony jest argument `label2Mask`, czyli pole po prawej.
