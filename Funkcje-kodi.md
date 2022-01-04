@@ -2,9 +2,9 @@
 
 # Sortowanie
 
-Lista metod (enum) pobrana jest z `xbmc/SortFileItem.h` i się nie zmienia od K18..K20.
+Lista metod ([enum](https://github.com/xbmc/xbmc/blob/master/xbmc/SortFileItem.h)) pobrana jest z `xbmc/SortFileItem.h` i się nie zmienia od K18 przez K19 do K20.
 
-Wszystkie metody, których przycisk `buttonId` jest (—) nie są dostępne w pluginach (w `xmbcplugin.addSortMethod()`).
+Wszystkie metody, których przycisk `buttonId` jest (—) nie są dostępne w pluginach (w `xmbcplugin.addSortMethod()`), patrz [źródło](https://github.com/xbmc/xbmc/blob/master/xbmc/filesystem/PluginDirectory.cpp#L214).
 
 Najbardziej interesujące są te, które w polu maska mają (+), który oznacza, że uwzględniony jest argument `label2Mask`, czyli pole po prawej.
 
@@ -71,3 +71,43 @@ Wszystkie obsługiwane metody od K19 mogą użyć `lableMask` czyli zdefiniować
 ⁷) `SORT_METHOD_VIDEO_SORT_TITLE*` i `SORT_METHOD_VIDEO_TITLE` sortują tak samo (`SortBySortTitle`), wymuszają `%M` ale mają inny `buttonId`.  
 ⁸) K19 jest `SORT_METHOD_VIDEO_YEAR`
 
+### Maski sortowania
+
+Maski podzielone są w sekcje `[...]`, które znikają całe, jak niedostępne są dane przez nie wskazane.
+[Rodzaje masek](https://github.com/xbmc/xbmc/blob/master/xbmc/utils/LabelFormatter.cpp#L32):
+
+- `%A` – Artist
+- `%B` – Album
+- `%C` – Programs count
+- `%D` – Duration
+- `%E` – episode number
+- `%F` – FileName
+- `%G` – Genre
+- `%H` – season*100+episode
+- `%I` – Size
+- `%J` – Date
+- `%K` – Movie/Game title
+- `%L` – existing Label
+- `%M` – number of episodes
+- `%N` – Track Number
+- `%O` – mpaa rating
+- `%P` – production code
+- `%Q` – file time
+- `%R` – Movie rating
+- `%S` – Disc Number
+- `%T` – Title
+- `%U` – studio
+- `%V` – Playcount
+- `%W` – Listeners
+- `%X` – Bitrate
+- `%Y` – Year
+- `%Z` – tvshow title
+- `%a` – Date Added
+- `%b` – Total number of discs
+- `%c` – Relevance - Used for actors' appearances
+- `%d` – Date and Time
+- `%e` – Original release date
+- `%f` – bpm
+- `%p` – Last Played
+- `%r` – User Rating
+- `*t` – Date Taken (suitable for Pictures)
