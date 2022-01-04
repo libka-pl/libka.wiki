@@ -76,6 +76,9 @@ Wszystkie obsługiwane metody od K19 mogą użyć `lableMask` czyli zdefiniować
 ### Maski sortowania
 
 Maski podzielone są w sekcje `[...]`, które znikają całe, jak niedostępne są dane przez nie wskazane.
+
+Dane są pobierane w `ListItem` z tego co ustawione w [`setInfo()`](https://alwinesch.github.io/group__python__xbmcgui__listitem.html#ga0f1e91e1d5aa61d8dd0eac90e8edbf18).
+
 [Rodzaje masek](https://github.com/xbmc/xbmc/blob/master/xbmc/utils/LabelFormatter.cpp#L32):
 
 - `%A` – Artist
