@@ -11,7 +11,7 @@ Najbardziej interesujące są te, które w polu maska mają (+), który oznacza,
 Wszystkie obsługiwane metody od K19 mogą użyć `lableMask` czyli zdefiniować pole główne (te po lewej)
 
 | Metoda sortowania                           | K18 | K19 | K20 | Folder¹ | Maska | `buttonId` |
-| --------------------------------------------| --- | --- | --- | --- | ---- | ----- |
+| --------------------------------------------| :-: | :-: | :-: | :-: | :--: | ----: |
 | `SORT_METHOD_ALBUM`                         |  +  |  +  |  +  |  +  | `%B` |   558 |
 | `SORT_METHOD_ALBUM_IGNORE_THE`              |  +  |  +  |  +  |  +  | `%B` |   558 |
 | `SORT_METHOD_ARTIST`                        |  +  |  +  |  +  |  +  | `%A` |   557 |
