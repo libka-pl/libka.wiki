@@ -60,7 +60,7 @@ Wszystkie obsługiwane metody od K19 mogą użyć `lableMask` czyli zdefiniować
 | `SORT_METHOD_VIDEO_SORT_TITLE_IGNORE_THE`⁶⁷ |  +  |  +  |  +  |  +  | `%M` |   556 |
 | `SORT_METHOD_VIDEO_TITLE`⁷                  |  +  |  +  |  +  |  +  | `%M` |   369 |
 | `SORT_METHOD_VIDEO_USER_RATING`             |  +  |  +  |  +  |     |      |     — |
-| `SORT_METHOD_YEAR`                          |  +  |  +⁸ |  +  |  +  | `%Y` |   562 |
+| `SORT_METHOD_YEAR`, `SORT_METHOD_VIDEO_YEAR` |  +  |  +⁸ |  +  |  +  | `%Y` |   562 |
 
 ¹) Folder `+` oznacza, że maska jest stosowana (nie ważne czy wymuszona) także dla folderów.  
 ²) `SORT_METHOD_DURATION` i `SORT_METHOD_VIDEO_RUNTIME` są tożsame.  
